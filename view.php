@@ -85,4 +85,3 @@ function e($v) {
 <footer><p>© 2026 Student Portal</p></footer>
 </body>
 </html>
-  
