@@ -1,69 +1,88 @@
 
 <?php
-include "config.php";
+require 'db.php';
 
-$id = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT);
+$students = $db->query(
+    "SELECT id,name,usn,email,department,semester,created_at
+     FROM students ORDER BY id DESC"
+)->fetchAll(PDO::FETCH_ASSOC);
 
-if (!$id) {
-    die("Invalid application ID.");
-}
-
-$stmt = $conn->prepare("SELECT * FROM applications WHERE id = ?");
-$stmt->bind_param("i", $id);
-$stmt->execute();
-
-$result = $stmt->get_result();
-$row = $result->fetch_assoc();
-
-if (!$row) {
-    die("Application not found.");
-}
-
-function e($value) {
-    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+function e($v) {
+    return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
 }
 ?>
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Student Application Details</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Applications</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<div class="container">
+<header>
+<a href="index.php" class="logo">🎓 Student<span>Portal</span></a>
+<nav>
+<a href="index.php">Home</a>
+<a href="about.php">About</a>
+<a href="register.php">Registration</a>
+<a class="active" href="view.php">View Forms</a>
+</nav>
+</header>
 
-    <h1>Student Application Details</h1>
+<section class="page-banner">
+<span class="tag">APPLICATION MANAGEMENT</span>
+<h1>Student Applications</h1>
+<p>View submitted registration forms.</p>
+</section>
 
-    <div class="details">
-
-        <?php
-        foreach ($row as $key => $value) {
-
-            if ($key == "created_at") {
-                $label = "Submitted Date";
-            } else {
-                $label = ucwords(str_replace("_", " ", $key));
-            }
-
-            echo "<p><strong>" . e($label) . ":</strong> "
-                 . e($value) . "</p>";
-        }
-        ?>
-
-    </div>
-
-    <a href="download.php?id=<?= (int)$row['id'] ?>">
-        <button type="button">Download PDF</button>
-    </a>
-
-    <br><br>
-
-    <a href="dashboard.php">Back to Applications</a>
-
+<div class="container wide">
+<div class="list-heading">
+<div>
+<h2>Registration Records</h2>
+<p>Total Applications: <strong><?= count($students) ?></strong></p>
+</div>
+<a href="register.php" class="btn">+ New Registration</a>
 </div>
 
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Student Name</th>
+<th>USN</th>
+<th>Email</th>
+<th>Department</th>
+<th>Semester</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+<?php foreach ($students as $s): ?>
+<tr>
+<td><?= e($s['id']) ?></td>
+<td><?= e($s['name']) ?></td>
+<td><?= e($s['usn']) ?></td>
+<td><?= e($s['email']) ?></td>
+<td><?= e($s['department']) ?></td>
+<td><?= e($s['semester']) ?></td>
+<td>
+<a class="small-btn" href="download.php?id=<?= e($s['id']) ?>">View / Download</a>
+</td>
+</tr>
+<?php endforeach; ?>
+
+<?php if (!$students): ?>
+<tr><td colspan="7">No student registrations available.</td></tr>
+<?php endif; ?>
+</tbody>
+</table>
+</div>
+</div>
+
+<footer><p>© 2026 Student Portal</p></footer>
 </body>
 </html>
+  
