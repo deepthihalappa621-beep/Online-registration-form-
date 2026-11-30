@@ -1,0 +1,159 @@
+
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #172033;
+}
+
+header {
+    background: #17365d;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    background: #2878bd;
+    padding: 10px 15px;
+    border-radius: 6px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000012;
+}
+
+h1 {
+    color: #17365d;
+    text-align: center;
+}
+
+p {
+    text-align: center;
+    color: #64748b;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2878bd;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+button {
+    background: #1769aa;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #104c80;
+}
+
+#errorMessage {
+    color: red;
+    text-align: left;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+}
+
+.details {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.details p {
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    padding: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #17365d;
+    color: white;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+a {
+    color: #1769aa;
+}
+
+@media(max-width: 650px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .container {
+        margin: 15px;
+        padding: 18px;
+    }
+
+    header {
+        flex-direction: column;
+    }
+}
